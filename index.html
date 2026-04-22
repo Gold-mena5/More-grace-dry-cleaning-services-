@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>More Grace Laundry Services</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #f5f5f5; 
+            line-height: 1.6;
+        }
+
+        header { 
+            background: #0a1f44; 
+            color: #fff; 
+            padding: 40px 20px; 
+            text-align: center; 
+        }
+
+        header h1 { font-size: 28px; margin-bottom: 10px; }
+        header p { color: #ccc; font-size: 16px; }
+
+        section { 
+            padding: 30px 20px; 
+            max-width: 600px; 
+            margin: 0 auto; 
+        }
+
+        h2 { 
+            color: #0a1f44; 
+            margin-bottom: 20px; 
+            text-align: center;
+        }
+
+        .card { 
+            background: #fff; 
+            padding: 15px 20px; 
+            margin: 10px 0; 
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card span { font-weight: bold; color: #0a1f44; }
+
+        form { background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        
+        input, select { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 8px 0; 
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        button { 
+            width: 100%;
+            padding: 14px; 
+            background: #0a1f44; 
+            color: #fff; 
+            border: none; 
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover { background: #1a3a6e; }
+
+        .whatsapp { 
+            position: fixed; 
+            bottom: 20px; 
+            right: 20px; 
+            background: #25D366; 
+            color: #fff; 
+            padding: 15px 20px; 
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .success-msg {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>MORE GRACE LAUNDRY SERVICES</h1>
+        <p>Fast • Affordable • Reliable</p>
+    </header>
+
+    <section>
+        <h2>Our Prices</h2>
+        <div class="card">Trouser <span>₦500</span></div>
+        <div class="card">Jeans <span>₦500</span></div>
+        <div class="card">White T (Long/Short) <span>₦400</span></div>
+        <div class="card">Polo <span>₦400</span></div>
+        <div class="card">Native <span>₦1,000</span></div>
+        <div class="card">Duvet Big <span>₦5,000</span></div>
+        <div class="card">Duvet Small <span>₦4,000</span></div>
+    </section>
+
+    <section>
+        <h2>Place Order</h2>
+        <form onsubmit="submitOrder(event)">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="tel" id="phone" placeholder="Phone Number" required>
+            <select id="item" required>
+                <option value="">Select Item</option>
+                <option>Trouser</option>
+                <option>Jeans</option>
+                <option>White T</option>
+                <option>Polo</option>
+                <option>Native</option>
+                <option>Duvet Big</option>
+                <option>Duvet Small</option>
+            </select>
+            <input type="number" id="quantity" placeholder="Quantity" min="1" required>
+            <button type="submit">Submit Order</button>
+            <div class="success-msg" id="successMsg">Order submitted successfully!</div>
+        </form>
+    </section>
+
+    <section>
+        <h2>Customer Care</h2>
+        <p>Contact us on WhatsApp for fast response.</p>
+    </section>
+
+    <a class="whatsapp" href="https://wa.me/2348137760372" target="_blank">💬 Chat</a>
+
+    <script>
+        function submitOrder(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const item = document.getElementById('item').value;
+            const qty = document.getElementById('quantity').value;
+
+            if (!name || !phone || !item || !qty) {
+                alert("Please fill all fields!");
+                return;
+            }
+
+            let orders = JSON.parse(localStorage.getItem('orders')) || [];
+            orders.push({
+                name: name,
+                phone: phone,
+                item: item,
+                qty: qty,
+                date: new Date().toLocaleString()
+            });
+
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            // Show success message
+            document.getElementById('successMsg').style.display = 'block';
+            
+            // Clear form
+            document.querySelector('form').reset();
+            
+            // Hide message after 3 seconds
+            setTimeout(() => {
+                document.getElementById('successMsg').style.display = 'none';
+            }, 3000);
+        }
+    </script>
+
+</body>
+</html>
